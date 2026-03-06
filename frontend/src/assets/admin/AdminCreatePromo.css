@@ -1,0 +1,162 @@
+/* Container & Form */
+.admin-promo-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 3px solid #ff0000; /* default border color, overridden by colorTag */
+  border-radius: 12px;
+  background-color: #f9f9f9;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s ease;
+}
+
+.admin-promo-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+/* Message */
+.message {
+  padding: 0.8rem;
+  background-color: #e6ffe6;
+  border: 1px solid #00cc00;
+  color: #006600;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Form Groups */
+.promo-form .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.promo-form .form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.promo-form .form-group input,
+.promo-form .form-group select {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.promo-form .form-group input:focus,
+.promo-form .form-group select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Checkboxes */
+.form-checkbox {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.form-checkbox label {
+  font-weight: 500;
+  color: #333;
+}
+
+.form-checkbox input {
+  margin-right: 0.6rem;
+  transform: scale(1.2);
+}
+
+/* Days of week checkboxes */
+.days-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.days-checkboxes label {
+  display: flex;
+  align-items: center;
+  background-color: #eaeaea;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.days-checkboxes input {
+  margin-right: 0.4rem;
+}
+
+.days-checkboxes label:hover {
+  background-color: #ddd;
+}
+
+/* Time range */
+.time-range {
+  display: flex;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.time-range label {
+  flex: 1;
+}
+
+.time-range input {
+  flex: 2;
+}
+
+/* Color picker */
+.color-picker-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-picker-group .color-preview {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: background-color 0.3s ease;
+}
+
+/* Submit Button */
+.promo-form button {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: #ff0000; /* default color, overridden by colorTag */
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.promo-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .time-range {
+    flex-direction: column;
+  }
+
+  .color-picker-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

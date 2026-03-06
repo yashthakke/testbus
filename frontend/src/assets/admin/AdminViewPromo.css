@@ -1,0 +1,263 @@
+/* ===== THEME ===== */
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --hot: linear-gradient(135deg, #ff6a00, #ff2d55);
+  --gradient-primary: linear-gradient(135deg, #2563eb, #1e40af);
+  --gradient-success: linear-gradient(135deg, #16a34a, #15803d);
+  --gradient-danger: linear-gradient(135deg, #dc2626, #991b1b);
+  --gradient-warning: linear-gradient(135deg, #f59e0b, #b45309);
+  --gradient-hot: linear-gradient(135deg, #ff6a00, #ff2d55);
+  --shadow-elevated: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== LAYOUT ===== */
+.promo-wrapper {
+  min-height: 100vh;
+  padding: 28px;
+  background: var(--bg);
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--gradient-primary);
+  color: #fff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-elevated);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.promo-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* ===== SEARCH ===== */
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 22px;
+  transition: 0.25s;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 10px rgba(147, 197, 253, 0.5);
+}
+
+/* ===== KANBAN GRID ===== */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* ===== COLUMN ===== */
+.kanban-column {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-elevated);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kanban-column:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ===== COLUMN HEADER ===== */
+.kanban-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eef2f7;
+}
+
+.kanban-title.active { color: var(--success); }
+.kanban-title.expired { color: var(--warning); }
+.kanban-title.inactive { color: var(--danger); }
+.kanban-title.hot { 
+  background: var(--hot);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== PROMO STRIP ===== */
+.kanban-item {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  transition: 0.3s cubic-bezier(.4,0,.2,1);
+  background: var(--gradient-hot);
+  color: #fff;
+  box-shadow: var(--shadow-elevated);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kanban-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.kanban-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  opacity: 0;
+  transition: 0.3s;
+  background: radial-gradient(circle at top right, rgba(255,45,85,.25), transparent 60%);
+  background: radial-gradient(circle at top right, rgba(255, 45, 85, 0.5), transparent 60%);
+}
+
+/* ===== ROWS ===== */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.row span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.row.small {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== WALLET TAG ===== */
+.wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(94, 53, 177, 0.12);
+  color: #5e35b1;
+  font-weight: 600;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.actions svg {
+  font-size: 17px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: 0.25s;
+  color: #fff;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.actions svg:hover {
+  transform: scale(1.3);
+  color: #93c5fd;
+}
+
+.actions .delete:hover {
+  color: var(--gradient-danger);
+}
+
+/* ===== EXPANDED ===== */
+.expanded {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e5e7eb;
+  font-size: 12px;
+  color: #374151;
+}
+
+/* ===== CHART BOX ===== */
+.expanded strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #111827;
+}
+
+/* ===== LOADING ===== */
+.loading {
+  text-align: center;
+  font-size: 16px;
+  margin-top: 60px;
+  color: var(--muted);
+  font-size: 18px;
+  color: #93c5fd;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ===== SCROLLBAR ===== */
+.kanban-column::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-column::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c7d2fe, #93c5fd);
+  border-radius: 999px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 640px) {
+  .promo-wrapper {
+    padding: 16px;
+  }
+
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+}

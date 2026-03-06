@@ -1,0 +1,346 @@
+/* ==================== OTP Verification Styles ==================== */
+
+.otp-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background Circles */
+.otp-container::before,
+.otp-container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  animation: float 20s infinite ease-in-out;
+}
+
+.otp-container::before {
+  width: 500px;
+  height: 500px;
+  top: -100px;
+  right: -100px;
+  animation-delay: 0s;
+}
+
+.otp-container::after {
+  width: 300px;
+  height: 300px;
+  bottom: -50px;
+  left: -50px;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+/* ==================== OTP Form Card ==================== */
+
+.otp-form {
+  background: white;
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.otp-form h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.email-display {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+  padding: 0.75rem 1rem;
+  background: #f3f4f6;
+  border-radius: 12px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* ==================== OTP Input Boxes ==================== */
+
+.otp-code-container {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  padding: 1rem 0;
+}
+
+.otp-code-container input {
+  width: 56px;
+  height: 64px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  border: 3px solid #e5e7eb;
+  border-radius: 14px;
+  background: #f9fafb;
+  color: #1f2937;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  caret-color: #667eea;
+}
+
+.otp-code-container input:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: scale(1.05);
+}
+
+.otp-code-container input:not(:placeholder-shown) {
+  border-color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+}
+
+/* Pulse animation for empty focused input */
+.otp-code-container input:focus:placeholder-shown {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.25);
+  }
+}
+
+/* ==================== Timer Display ==================== */
+
+.timer-display {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #f9fafb;
+  display: inline-block;
+  min-width: 200px;
+}
+
+/* ==================== Buttons ==================== */
+
+.otp-submit-btn,
+.otp-resend-btn {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.otp-submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+}
+
+.otp-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.otp-submit-btn:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.otp-submit-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+}
+
+.otp-submit-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.otp-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.otp-resend-btn {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.1);
+}
+
+.otp-resend-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+.otp-resend-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.otp-resend-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: #d1d5db;
+  color: #9ca3af;
+}
+
+/* ==================== Loading States ==================== */
+
+.otp-submit-btn:disabled,
+.otp-resend-btn:disabled {
+  position: relative;
+}
+
+/* ==================== Success Animation ==================== */
+
+@keyframes successPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.otp-code-container input.success {
+  border-color: #10b981;
+  animation: successPulse 0.6s;
+}
+
+/* ==================== Responsive Design ==================== */
+
+@media (max-width: 640px) {
+  .otp-container {
+    padding: 1rem;
+  }
+
+  .otp-form {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .otp-form h2 {
+    font-size: 1.75rem;
+  }
+
+  .otp-code-container {
+    gap: 0.5rem;
+  }
+
+  .otp-code-container input {
+    width: 48px;
+    height: 56px;
+    font-size: 1.5rem;
+  }
+
+  .email-display {
+    font-size: 0.875rem;
+  }
+
+  .otp-submit-btn,
+  .otp-resend-btn {
+    padding: 0.875rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .otp-form {
+    padding: 2rem 1.25rem;
+  }
+
+  .otp-form h2 {
+    font-size: 1.5rem;
+  }
+
+  .otp-code-container {
+    gap: 0.4rem;
+  }
+
+  .otp-code-container input {
+    width: 44px;
+    height: 52px;
+    font-size: 1.35rem;
+    border-width: 2px;
+  }
+
+  .timer-display {
+    font-size: 0.85rem;
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 380px) {
+  .otp-code-container input {
+    width: 40px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+}
+
+/* ==================== Print Styles ==================== */
+
+@media print {
+  .otp-container {
+    background: white;
+  }
+
+  .otp-container::before,
+  .otp-container::after {
+    display: none;
+  }
+}

@@ -1,0 +1,716 @@
+/* ===============================
+   MAIN CONTAINER
+================================ */
+.trip-detail-page {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+.trip-detail-page h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ===============================
+   WARNING BANNER
+================================ */
+.warning-banner {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border-left: 4px solid #ff9800;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.warning-banner span {
+  font-weight: 600;
+  color: #856404;
+  font-size: 1rem;
+}
+
+.warning-banner button {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #856404;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  transition: transform 0.2s;
+}
+
+.warning-banner button:hover {
+  transform: scale(1.2);
+}
+
+/* ===============================
+   GRID LAYOUT
+================================ */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ===============================
+   CARD STYLES
+================================ */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+}
+
+.card-icon {
+  font-size: 1.5rem;
+}
+
+.card-icon.bus { color: #3b82f6; }
+.card-icon.driver { color: #10b981; }
+.card-icon.staff { color: #f59e0b; }
+.card-icon.price { color: #8b5cf6; }
+.card-icon.fare { color: #ec4899; }
+.card-icon.route { color: #06b6d4; }
+
+.card p {
+  margin: 0.75rem 0;
+  color: #4a5568;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.card p b {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.card ul li {
+  padding: 0.5rem 0;
+  color: #4a5568;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.card ul li:last-child {
+  border-bottom: none;
+}
+
+/* ===============================
+   STATUS BADGES
+================================ */
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.available {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge.booked {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.blocked {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+
+/* ===============================
+   AMENITIES LIST
+================================ */
+.amenities-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.amenities-list li {
+  background: #f7fafc;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  border-bottom: none !important;
+}
+
+/* ===============================
+   FARE CALCULATOR
+================================ */
+.fare-calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fare-calc-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fare-calc-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.fare-calc-form select {
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.fare-calc-form select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.calculate-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.calculate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.calculate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   FARE RESULT TABLE
+================================ */
+.fare-result-table {
+  margin-top: 1.5rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.fare-result-table h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.fare-breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.fare-breakdown-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.fare-breakdown-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.fare-breakdown-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #4a5568;
+  font-size: 0.95rem;
+}
+
+.fare-breakdown-table tbody tr:hover {
+  background: #f7fafc;
+}
+
+.fare-breakdown-table .subtotal-row {
+  background: #fef3c7;
+  font-weight: 600;
+}
+
+.fare-breakdown-table .final-row {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  font-size: 1.1rem;
+}
+
+.fare-breakdown-table .adjusted-fare {
+  color: #065f46;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.fare-breakdown-table .extra-earnings {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* ===============================
+   SEAT INVENTORY
+================================ */
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.seat-box {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.seat-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.seat-box.available {
+  border-color: #10b981;
+  background: #d1fae5;
+}
+
+.seat-box.booked {
+  border-color: #f59e0b;
+  background: #fef3c7;
+  cursor: not-allowed;
+}
+
+.seat-box.blocked {
+  border-color: #ef4444;
+  background: #fee2e2;
+  cursor: not-allowed;
+}
+
+.seat-box.ladies::after {
+  content: "👤";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 0.9rem;
+}
+
+.seat-box b {
+  display: block;
+  font-size: 1.1rem;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+.seat-box p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #065f46;
+  margin: 0.5rem 0;
+}
+
+.seat-box small {
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+/* ===============================
+   SEAT PAGINATION
+================================ */
+.seat-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.seat-pagination button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.seat-pagination button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.seat-pagination button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.seat-pagination span {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+/* ===============================
+   FARE TABLE (Full Details)
+================================ */
+.fare-details-section {
+  margin: 2rem 0;
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.fare-table-container h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  border-bottom: 3px solid #667eea;
+  padding-bottom: 1rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.fare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.fare-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.fare-table th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.fare-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #4a5568;
+  font-size: 1rem;
+}
+
+.fare-table tbody tr:hover {
+  background: #f7fafc;
+  transition: background 0.2s ease;
+}
+
+.fare-table .seat-row.available {
+  background: rgba(209, 250, 229, 0.3);
+}
+
+.fare-table .seat-row.booked {
+  background: rgba(254, 243, 199, 0.3);
+}
+
+.fare-table .seat-row.blocked {
+  background: rgba(254, 226, 226, 0.3);
+}
+
+.fare-table .seat-number {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.fare-table .ladies-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.fare-table .fare-amount {
+  font-weight: 600;
+  text-align: right;
+}
+
+.fare-table .fare-amount.adjusted {
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+.fare-table .fare-amount.earnings {
+  color: #059669;
+  font-weight: 700;
+}
+
+.fare-table tfoot {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  font-weight: 700;
+}
+
+.fare-table tfoot td {
+  padding: 1.25rem 1rem;
+  font-size: 1.1rem;
+  border-top: 3px solid #f59e0b;
+}
+
+.fare-table .total-row {
+  font-weight: 700;
+}
+
+.no-data {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+  padding: 2rem;
+}
+
+/* ===============================
+   MAP CONTAINER
+================================ */
+.map-container {
+  margin-top: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ===============================
+   SEAT INVENTORY BUTTON
+================================ */
+.seat-inventory-btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: block;
+  margin: 2rem auto;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.seat-inventory-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+}
+
+/* ===============================
+   LOADING & INFO
+================================ */
+.loading {
+  text-align: center;
+  font-size: 1.25rem;
+  color: #6b7280;
+  padding: 3rem;
+}
+
+.info-text {
+  color: #6b7280;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 768px) {
+  .trip-detail-page {
+    padding: 1rem;
+  }
+
+  .trip-detail-page h2 {
+    font-size: 1.75rem;
+  }
+
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .seat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .fare-table th,
+  .fare-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .fare-breakdown-table th,
+  .fare-breakdown-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .amenities-list {
+    grid-template-columns: 1fr;
+  }
+
+  .seat-pagination {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .seat-inventory-btn {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* ===============================
+   EXTRA INCOME CARD
+================================ */
+.extra-income-card {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--gradient-sunset);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--white);
+  text-align: center;
+}
+
+.extra-income-card h4 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.extra-income-card p {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* ===============================
+   ROUTE INFORMATION STYLES
+================================ */
+.route-info-container {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--gradient-ocean);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--white);
+}
+
+.route-info-container h3 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+  color: var(--highlight);
+}
+
+.route-info-container p {
+  font-size: 1rem;
+  margin-bottom: var(--space-sm);
+}
+
+.route-info-container .map-container {
+  margin-top: var(--space-md);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-intense);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}

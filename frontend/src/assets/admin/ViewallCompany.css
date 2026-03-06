@@ -1,0 +1,226 @@
+/* Container */
+.companies-container {
+  padding: 40px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+}
+
+.companies-container h2 {
+  margin-bottom: 30px;
+  color: #222;
+  font-size: 2.2rem;
+  text-align: center;
+}
+
+/* Cards wrapper */
+.cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* Individual card */
+.company-card {
+  background-color: #fff;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.company-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Card header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #222;
+}
+
+/* Status badges */
+.status {
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+.status.pending_verification {
+  background-color: #fff4e5;
+  color: #d97706;
+}
+
+.status.approved {
+  background-color: #e6ffed;
+  color: #15803d;
+}
+
+.status.rejected {
+  background-color: #ffe6e6;
+  color: #b91c1c;
+}
+
+/* Card body */
+.card-body p {
+  margin: 6px 0;
+  font-size: 0.92rem;
+  color: #555;
+}
+
+/* Action buttons */
+.card-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+}
+
+.approve-btn,
+.reject-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.approve-btn {
+  background: linear-gradient(90deg, #16a34a, #15803d);
+}
+
+.reject-btn {
+  background: linear-gradient(90deg, #dc2626, #991b1b);
+}
+
+.approve-btn:hover {
+  background: linear-gradient(90deg, #15803d, #136f2b);
+}
+
+.reject-btn:hover {
+  background: linear-gradient(90deg, #b91c1c, #7f1d1d);
+}
+
+/* Confirmation Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.modal h3 {
+  margin-bottom: 15px;
+  color: #111;
+}
+
+.modal p {
+  margin-bottom: 25px;
+  color: #555;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+}
+
+.confirm-btn,
+.cancel-btn {
+  padding: 8px 18px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.confirm-btn {
+  background: #16a34a;
+}
+
+.confirm-btn:hover {
+  background: #15803d;
+}
+
+.cancel-btn {
+  background: #6b7280;
+}
+
+.cancel-btn:hover {
+  background: #4b5563;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cards-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .company-card {
+    padding: 20px;
+  }
+
+  .modal {
+    width: 90%;
+    padding: 25px;
+  }
+}
+
+/* Loading Spinner */
+.loading-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 250px;
+}
+
+.dots-loader div {
+  width: 12px;
+  height: 12px;
+  margin: 6px;
+  background: #3b82f6;
+  border-radius: 50%;
+  display: inline-block;
+  animation: dots 1.4s infinite ease-in-out both;
+}
+
+.dots-loader div:nth-child(1) { animation-delay: 0s; }
+.dots-loader div:nth-child(2) { animation-delay: 0.2s; }
+.dots-loader div:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dots {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}

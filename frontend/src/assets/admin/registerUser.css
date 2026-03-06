@@ -1,0 +1,250 @@
+/* ================= THEME ================= */
+:root {
+  --primary: #2563eb;
+  --primary-glow: rgba(37, 99, 235, 0.45);
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+
+  --bg-main: #f5f7fb;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --border: #e6e8ee;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --radius: 18px;
+  --blur: blur(18px);
+}
+
+/* ================= PAGE BG ================= */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, #eef2ff, transparent 45%),
+    radial-gradient(circle at 80% 80%, #ecfeff, transparent 45%),
+    var(--bg-main);
+}
+
+/* ================= CONTAINER ================= */
+.register-container {
+  max-width: 580px;
+  margin: 80px auto;
+  padding: 46px;
+  background: var(--bg-card);
+  backdrop-filter: var(--blur);
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow:
+    0 30px 60px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  animation: elevate 0.7s cubic-bezier(.22,1,.36,1);
+}
+
+/* Entry animation */
+@keyframes elevate {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================= TITLE ================= */
+.register-container h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.15rem;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  color: var(--text-main);
+}
+
+/* ================= FORM ================= */
+.register-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= FIELD ================= */
+.field {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+/* ================= INPUT ================= */
+.field input,
+.field select {
+  width: 100%;
+  padding: 18px 56px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #ffffff, #f9fafb);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: all 0.35s cubic-bezier(.22,1,.36,1);
+}
+
+/* Focus state */
+.field input:focus,
+.field select:focus {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 5px rgba(37, 99, 235, 0.15),
+    0 12px 30px rgba(37, 99, 235, 0.25);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* ================= FLOATING LABEL ================= */
+.field label {
+  position: absolute;
+  top: 50%;
+  left: 56px;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #fff;
+  padding: 0 10px;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+/* Float */
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field select:focus + label {
+  top: -10px;
+  font-size: 0.7rem;
+  color: var(--primary);
+}
+
+/* ================= ICON ================= */
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #94a3b8;
+  transition: all 0.35s ease;
+}
+
+.field input:focus ~ .input-icon {
+  color: var(--primary);
+  transform: translateY(-50%) scale(1.2);
+}
+
+/* ================= PASSWORD CONTROLS ================= */
+.eye-toggle,
+.generate-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1.15rem;
+  color: #94a3b8;
+  transition: all 0.25s ease;
+}
+
+.eye-toggle { right: 54px; }
+.generate-btn { right: 20px; }
+
+.eye-toggle:hover,
+.generate-btn:hover {
+  color: var(--primary);
+  transform: translateY(-50%) scale(1.35) rotate(6deg);
+}
+
+/* ================= PASSWORD STRENGTH ================= */
+.strength-bar {
+  height: 8px;
+  border-radius: 50px;
+  background: #e5e7eb;
+  overflow: hidden;
+  margin-top: -14px;
+  margin-bottom: 10px;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.45s cubic-bezier(.22,1,.36,1);
+  border-radius: 50px;
+}
+
+.strength-fill.weak {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+.strength-fill.medium {
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+}
+.strength-fill.strong {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.strength-text {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin-bottom: 20px;
+}
+
+.strength-text.weak { color: var(--danger); }
+.strength-text.medium { color: var(--warning); }
+.strength-text.strong { color: var(--success); }
+
+/* ================= BUTTON ================= */
+button {
+  margin-top: 12px;
+  padding: 17px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary), #1e3a8a);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(.22,1,.36,1);
+  box-shadow:
+    0 18px 40px rgba(37, 99, 235, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 28px 60px rgba(37, 99, 235, 0.55),
+    inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ================= LOADER ================= */
+.loader {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 640px) {
+  .register-container {
+    margin: 30px 16px;
+    padding: 34px 26px;
+  }
+}

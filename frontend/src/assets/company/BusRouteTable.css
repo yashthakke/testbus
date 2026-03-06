@@ -1,0 +1,152 @@
+/* BusRouteTable.css - Dark Theme */
+
+/* Enhanced table styles for better aesthetics */
+
+/* Page container */
+.busroute-page {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  font-family: "Poppins", sans-serif;
+  color: #f5f5f5;
+}
+
+/* Title */
+.busroute-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #1e90ff;
+  text-align: center;
+  text-shadow: 1px 1px 4px rgba(30, 144, 255, 0.5);
+}
+
+/* Search input */
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 20px;
+  border: 2px solid #444;
+  font-size: 18px;
+  border-radius: 8px;
+  outline: none;
+  background-color: #1e1e1e;
+  color: #eee;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+}
+
+.search-input:focus {
+  border-color: #1e90ff;
+  box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
+}
+
+/* Table */
+.busroute-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
+}
+
+.busroute-table th,
+.busroute-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+  color: #eee;
+}
+
+.busroute-table th {
+  background: linear-gradient(135deg, #2c2c2c, #444);
+  color: #1e90ff;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-size: 16px;
+}
+
+.busroute-table td {
+  font-size: 15px;
+  color: #e0e0e0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.busroute-table tr:hover {
+  background: rgba(30, 144, 255, 0.15);
+  color: #ffffff;
+}
+
+/* Buttons */
+.view-btn,
+.add-price-btn {
+  padding: 8px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-weight: 600;
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #1e90ff, #0f5bb5);
+  box-shadow: 0 4px 8px rgba(30, 144, 255, 0.4);
+}
+
+.view-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(30, 144, 255, 0.6);
+}
+
+.add-price-btn {
+  background: linear-gradient(135deg, #28a745, #1c6230);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.4);
+}
+
+.add-price-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(40, 167, 69, 0.6);
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  font-size: 15px;
+  border: 2px solid #555;
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #eee;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e90ff, #0f5bb5);
+  transform: translateY(-2px);
+}
+
+/* Loading text */
+.loading {
+  text-align: center;
+  font-size: 22px;
+  color: #1e90ff;
+  font-weight: 700;
+  padding: 40px 0;
+  text-shadow: 1px 1px 4px rgba(30, 144, 255, 0.5);
+}
